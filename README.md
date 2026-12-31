@@ -21,7 +21,7 @@ Deva AI is a privacy-first, dual-persona desktop voice assistant built natively 
 Most voice assistants force an all-or-nothing trade-off between local privacy and cloud capability. Deva AI solves this with **explicit wake-word routing** between two distinct personas:
 
 1. **Deva (Local Mode — Wake word: `"Deva"`):** Routes the query to a local **Meta Llama 3.2** model running via Ollama. No data leaves the machine, with zero API rate limits and full offline capability.
-2. **Tara (Web Mode — Wake word: `"Google"`):** Routes the query to the **Google Gemini 2.5 Flash API** for current, real-world information a local model cannot access.
+2. **Tara (Web Mode — Wake word: `"Tara"`):** Routes the query to the **Google Gemini 2.5 Flash API** for current, real-world information a local model cannot access.
 
 ```mermaid
 flowchart LR
@@ -59,7 +59,7 @@ flowchart LR
 
 ## ✨ Key Features
 
-- **Explicit Wake-Word Routing:** Automatically directs requests to the local LLM (`"Deva"`) or cloud API (`"Google"`) based on the trigger word.
+- **Explicit Wake-Word Routing:** Automatically directs requests to the local LLM (`"Deva"`) or cloud API (`"Tara"`) based on the trigger word.
 - **Neural Voice Output:** Uses Microsoft `edge-tts` for natural-sounding speech synthesis without requiring a paid TTS API key.
 - **Frameless Desktop HUD:** Draggable desktop widget displaying live conversation transcripts and state indicators (`Listening`, `Processing`, `Idle`).
 - **Instant-Kill Audio Interruption:** Dedicated `pygame` playback thread with a `STOP` trigger to cut off long monologues safely without locking the microphone.

@@ -25,14 +25,14 @@ Most voice assistants force an all-or-nothing trade-off between local privacy an
 
 ```mermaid
 flowchart LR
-    Mic[Microphone + Ambient Noise Calibration] --> Worker[Background STT / Worker Thread]
-    Worker --> Router{Wake-Word Router}
-    Router -- '"Deva"' --> Local[Local Brain: Ollama / Llama 3.2]
-    Router -- '"Google"' --> Cloud[Cloud Brain: Gemini 2.5 Flash API]
-    Local --> Audio[Dedicated Pygame Audio / TTS Thread]
+    Mic["Microphone + Ambient Noise Calibration"] --> Worker["Background STT & Worker Thread"]
+    Worker --> Router{"Wake-Word Router"}
+    Router -->|Wake word: Deva| Local["Local Brain: Ollama (Llama 3.2)"]
+    Router -->|Wake word: Google| Cloud["Cloud Brain: Gemini 2.5 Flash API"]
+    Local --> Audio["Dedicated Pygame Audio / TTS Thread"]
     Cloud --> Audio
-    Audio -- Instant-Kill STOP Switch --> Mic
-    Worker <--> UI[Main Thread: PyQt6 Frameless HUD]
+    Audio -->|Instant-Kill STOP Switch| Mic
+    Worker <--> UI["Main Thread: PyQt6 Frameless HUD"]
 ```
 
 ### Key Engineering Decisions
